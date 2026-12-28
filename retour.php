@@ -16,7 +16,7 @@ if (trim(strtolower(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) !== 'appli
 $raw = file_get_contents('php://input',false,null,0,4097);
 if ($raw===false || strlen($raw)>4096) terminer(413);
 $data = json_decode($raw,true,5);
-$pages = ["P08","P03","P04","P16","P05","P43","P02","P17","P48","P07","P52","P06","P22","P09","P10","P14","P21","P23","P11","P24","P12","P13","P25","P27"];
+$pages = ["P08","P03","P04","P16","P05","P43","P02","P17","P48","P07","P52","P06","P22","P09","P10","P14","P21","P23","P11","P24","P12","P13","P25","P27","P18","P53","P29","P32","P51"];
 if (!is_array($data) || !in_array($data['code']??null,$pages,true)
     || !in_array($data['vote']??null,['oui','non'],true)
     || !is_string($data['texte']??'') || !preg_match('/^.{0,400}$/usD',$data['texte']??'')) terminer(422);
